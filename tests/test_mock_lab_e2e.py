@@ -348,6 +348,15 @@ class TestMockLabEndToEnd(unittest.TestCase):
             self.assertIn("--cacert /tmp/custom-local-ca.pem", p_acc.stdout)
             self.assertIn("--max-redirs 0", p_acc.stdout)
 
+    def test_start_failure_cleans_tmp_dir(self) -> None:
+        from unittest import mock
+
+        lab = MockUniFiLab(use_tls=True)
+        with mock.patch("unifiui.mock_server.generate_loopback_tls_bundle", side_effect=UniFiError("boom")):
+            with self.assertRaises(UniFiError):
+                lab.start()
+        self.assertIsNone(lab._tmp_dir)
+
 
 if __name__ == "__main__":
     unittest.main()

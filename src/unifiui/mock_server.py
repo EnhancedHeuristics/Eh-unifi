@@ -258,12 +258,16 @@ class MockUniFiLab:
                 cert_dir = Path(self._tmp_dir.name)
             else:
                 cert_dir = Path(self.tls_dir)
-            bundle = generate_loopback_tls_bundle(cert_dir)
-            self.ca_cert = bundle["ca_cert"]
-            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-            ctx.minimum_version = ssl.TLSVersion.TLSv1_2
-            ctx.load_cert_chain(certfile=str(bundle["server_cert"]), keyfile=str(bundle["server_key"]))
-            self._ssl_ctx = ctx
+            try:
+                bundle = generate_loopback_tls_bundle(cert_dir)
+                self.ca_cert = bundle["ca_cert"]
+                ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+                ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+                ctx.load_cert_chain(certfile=str(bundle["server_cert"]), keyfile=str(bundle["server_key"]))
+                self._ssl_ctx = ctx
+            except Exception:
+                self.stop()
+                raise
 
         lab = self
 
