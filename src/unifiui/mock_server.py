@@ -109,8 +109,8 @@ def generate_loopback_tls_bundle(out_dir: str | Path) -> dict[str, Path]:
     ca_cnf = target / "ca.cnf"
     leaf_cnf = target / "leaf.cnf"
 
-    ca_cnf.write_text(_MOCK_OPENSSL_CA_CNF, encoding="utf-8")
-    leaf_cnf.write_text(_MOCK_OPENSSL_LEAF_CNF, encoding="utf-8")
+    ca_cnf.write_text(_MOCK_OPENSSL_CA_CNF, encoding="utf-8", newline="\n")
+    leaf_cnf.write_text(_MOCK_OPENSSL_LEAF_CNF, encoding="utf-8", newline="\n")
 
     _run_openssl(
         openssl_bin,
