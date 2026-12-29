@@ -97,7 +97,7 @@ def inspect_server_certificate(
     if export_pem is not None:
         out_path = Path(export_pem)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(pem_text, encoding="utf-8")
+        out_path.write_text(pem_text, encoding="utf-8", newline="\n")
         exported_to = str(out_path)
 
     return {

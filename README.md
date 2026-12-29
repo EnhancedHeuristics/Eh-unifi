@@ -143,7 +143,7 @@ uv run --offline python -m unittest discover -s tests -v
 
 - **Humans**: Read [docs/README.md](./docs/README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 - **As a workspace:** Open this folder directly — `.agents/skills.json` automatically registers `skills/`, and `AGENTS.md` loads workspace guardrails.
-- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/unifi-ui/` (or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
+- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/titanhold-unifi/` (or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
 
 ## Roadmap Ideas
 

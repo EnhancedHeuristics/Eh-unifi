@@ -386,7 +386,7 @@ def run_openapi_tool(argv: Sequence[str] | None = None) -> int:
         spec = fetch_openapi_spec(args.url, allowed_hosts=hosts)
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+        out_path.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8", newline="\n")
         info = spec.get("info") if isinstance(spec.get("info"), dict) else {}
         print(
             json.dumps(
@@ -509,7 +509,7 @@ def run_audit(argv: Sequence[str] | None = None) -> int:
     if args.html_out:
         out_path = Path(args.html_out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(render_audit_html(report), encoding="utf-8")
+        out_path.write_text(render_audit_html(report), encoding="utf-8", newline="\n")
 
     if args.format == "json":
         print(_dump_redacted_json(report, secrets))
