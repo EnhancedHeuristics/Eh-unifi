@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="UniFi UI and API Toolkit">
-  <!-- High-contrast geometric mark with ~12% outer margin on transparent background -->
-  <rect x="16" y="16" width="96" height="96" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-width="5"/>
-  <!-- Stylized U / signal arcs -->
-  <path d="M40 42v26c0 13.255 10.745 24 24 24s24-10.745 24-24V42" fill="none" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>
-  <!-- Central node dot + API link dots -->
-  <circle cx="64" cy="48" r="7" fill="#38BDF8"/>
-  <circle cx="64" cy="68" r="4" fill="#38BDF8" opacity="0.65"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Eh-unifi Toolkit">
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#071117" stroke="#22d3ee" stroke-width="5"/>
+  <path d="M40 43v24c0 13.255 10.745 24 24 24s24-10.745 24-24V43" fill="none" stroke="#eaf6fa" stroke-width="8.5" stroke-linecap="round"/>
+  <circle cx="64" cy="49" r="6.5" fill="#22d3ee"/>
+  <circle cx="64" cy="68" r="4" fill="#22d3ee" fill-opacity="0.65"/>
+  <circle cx="94" cy="34" r="5.5" fill="#34d399"/>
 </svg>
