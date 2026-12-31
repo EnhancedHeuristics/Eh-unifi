@@ -1,6 +1,6 @@
 # Auth, Secret Handling & Security Guardrails
 
-**Verified:** `2026-12-21`.
+**Verified:** `2026-12-31`.
 
 ## Credential Matrix
 
@@ -10,6 +10,7 @@
 | Local Network / Protect Integration | `UNIFI_CONSOLE_URL`, `UNIFI_LOCAL_API_KEY`, `UNIFI_CA_BUNDLE` | `X-API-Key: <key>` | `.env` (gitignored) |
 | UniFi Access Developer API (`:12445`) | `UNIFI_ACCESS_URL`, `UNIFI_ACCESS_TOKEN` | `Authorization: Bearer <token>` | `.env` (gitignored) |
 | Legacy Controller API | `UNIFI_LEGACY_USER`, `UNIFI_LEGACY_PASS` | Session cookie + `X-CSRF-Token` | Avoid unless required; never persist cookies in repo |
+| UniFi OS & Device SSH CLI | Operator key (`~/.ssh/`) | `ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384` + OpenSSH 9.9+ PQC KEX | Dedicated management VLAN; never commit private keys (`*.key`/`*.pem`) |
 
 ## Core Security Practices
 
@@ -31,5 +32,8 @@
    - Explicitly opt in via `--allow-writes` (scripts refuse mutating HTTP verbs by default).
    - Verify expected state after the change with a follow-up `GET`.
    - Have a rollback plan (backup or previous JSON payload) before touching production uplinks, firewall rules, or switch PoE ports.
-5. **Untrusted / sensitive data hygiene:**
+5. **SSH Operator Key & OpenSSH PQC Baseline:**
+   - Generate operator keys using `ECDSA >= P-384`: `ssh-keygen -t ecdsa -b 521` (`ecdsa-sha2-nistp521`) or `-b 384` (`ecdsa-sha2-nistp384`). Avoid new `ssh-ed25519`, `ecdsa-sha2-nistp256`, or `ssh-rsa` operator keys.
+   - Prioritize OpenSSH 9.9+ `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384` (dropping standalone `curve25519-sha256` and `ecdh-sha2-nistp256` where supported), and restrict any legacy UniFi Dropbear/firmware `HostKeyAlgorithms`/`KexAlgorithms` compatibility overrides strictly to named management-VLAN hosts (see [legacy-and-ssh.md](./legacy-and-ssh.md)).
+6. **Untrusted / sensitive data hygiene:**
    - Network inventories, client MAC/hostnames, camera live views, and `mca-dump` outputs may contain PII or PSKs. Store locally in `exports/` or `local-inventory/` (gitignored) and scrub before sharing.

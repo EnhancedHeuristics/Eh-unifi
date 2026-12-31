@@ -1,6 +1,6 @@
 # Legacy Controller API & UniFi OS / Device SSH CLI
 
-**Verified:** `2026-12-21` (community/vendor conventions; **unofficial** HTTP routes may change without notice).
+**Verified:** `2026-12-31` (community/vendor conventions; **unofficial** HTTP routes may change without notice).
 
 Use these surfaces **only** when the official Site Manager, Cloud Connector, or `integration/v1` APIs do not expose the needed data or action.
 
@@ -34,7 +34,35 @@ https://{console-ip-or-fqdn}/proxy/network/api/s/{site_name}/...
 
 ## 2. UniFi OS Console SSH CLI (UDM, UCG, Cloud Key, UNVR)
 
-Use SSH keys over a dedicated management VLAN where possible.
+Use SSH key authentication over a dedicated management VLAN whenever possible.
+
+### Operator Key Generation & OpenSSH PQC Policy
+
+Align operator SSH keys and client key-exchange (KEX) preferences with the Dec 30, 2026 USG/NIST post-quantum cryptography (PQC) and `>= P-384` transition baseline:
+
+- **Operator Key Generation (`>= P-384`):** Generate `ecdsa-sha2-nistp521` (preferred) or `ecdsa-sha2-nistp384` operator keys:
+  ```sh
+  ssh-keygen -t ecdsa -b 521 -C "unifi-operator" -f ~/.ssh/id_ecdsa_unifi_p521
+  ```
+  Prefer `ecdsa-sha2-nistp521` and `ecdsa-sha2-nistp384` over legacy `ssh-ed25519`, `ecdsa-sha2-nistp256`, or `ssh-rsa` for new operator keys.
+- **OpenSSH 9.9+ PQC KEX Priority:** Configure SSH clients to prioritize OpenSSH 9.9+ hybrid PQC `mlkem768x25519-sha256`, falling back to `sntrup761x25519-sha512` (or `sntrup761x25519-sha512@openssh.com` on OpenSSH 9.0–9.8), `ecdh-sha2-nistp521`, and `ecdh-sha2-nistp384`, while dropping standalone classical `curve25519-sha256` and `ecdh-sha2-nistp256` wherever the target console or device supports it:
+  ```sshconfig
+  # ~/.ssh/config (modern UniFi OS consoles on management VLAN)
+  Host unifi-console-*.mgmt.internal
+    IdentityFile ~/.ssh/id_ecdsa_unifi_p521
+    IdentitiesOnly yes
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384
+    HostKeyAlgorithms ecdsa-sha2-nistp521,ecdsa-sha2-nistp384
+    PubkeyAcceptedAlgorithms ecdsa-sha2-nistp521,ecdsa-sha2-nistp384
+  ```
+- **Legacy UniFi Hardware Compatibility Caveats:** Older APs, switches, and legacy gateways running embedded Dropbear or pre-UniFi OS 4.x builds frequently lack `mlkem768x25519-sha256`, `sntrup761x25519-sha512`, and `P-521`/`P-384` host keys, and may only negotiate `curve25519-sha256`, `ecdh-sha2-nistp256`, `ssh-ed25519`, `ecdsa-sha2-nistp256`, or legacy `ssh-rsa`. **Never** weaken `~/.ssh/config` globally (`Host *`); instead, isolate exceptions to explicit management-VLAN hosts or one-off adoption recovery commands:
+  ```sh
+  # Explicit host-scoped legacy fallback only when a legacy AP/switch rejects PQC/P-384+
+  ssh -o KexAlgorithms=sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,curve25519-sha256,ecdh-sha2-nistp256 \
+      -o HostKeyAlgorithms=+ssh-ed25519,ecdsa-sha2-nistp256 \
+      admin@<legacy-device-ip>
+  ```
+  Wait for out-of-band MAC/IP verification before accepting or updating `known_hosts` entries after a factory reset or key rotation. If pre-UniFi OS 4.x Dropbear firmware also rejects `ecdsa-sha2-nistp521`/`ecdsa-sha2-nistp384` operator keys during initial adoption, fall back to local device credentials over the isolated management VLAN rather than issuing global `Ed25519`/`P-256` keys.
 
 ### Read-Only Diagnostic Commands
 

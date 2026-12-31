@@ -1,6 +1,6 @@
 # Troubleshooting & HTTP Error Playbook
 
-**Verified:** `2026-12-21`.
+**Verified:** `2026-12-31`.
 
 Concrete triage steps for the most common UniFi cloud, proxy, local, legacy, and SSH failures.
 
@@ -28,4 +28,5 @@ Concrete triage steps for the most common UniFi cloud, proxy, local, legacy, and
 - **Legacy `X-CSRF-Token` rejection:** Re-authenticate via `POST /api/auth/login` and pass **both** the session cookie and `X-CSRF-Token` header on mutating calls. Avoid legacy routes whenever `integration/v1` supports the task.
 - **L3 adoption (`set-inform`) stays "Pending" or reverts:** Run `info` to verify the exact Inform URL, confirm port `8080/tcp` reachability from the device VLAN, and run `set-inform` a second time *after* clicking Adopt in the controller (classic L3 behavior).
 - **SSH host-key mismatch after reset/re-adoption:** Expected when a device regenerates keys after factory reset; confirm MAC/IP out-of-band before removing the stale `known_hosts` entry.
+- **SSH KEX / HostKey negotiation failure on legacy UniFi devices:** Modern clients prioritizing `mlkem768x25519-sha256`, `sntrup761x25519-sha512`, `ecdh-sha2-nistp521`, and `ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384` may fail against older Dropbear / pre-UniFi OS 4.x APs or switches. Use a host-scoped `-o KexAlgorithms=...` / `-o HostKeyAlgorithms=...` override on the management VLAN rather than relaxing global defaults (see [legacy-and-ssh.md](./legacy-and-ssh.md)).
 - **`UNKNOWN` reported by `unifi_audit.py`:** Intentional — missing host states, omitted ISP metrics, or unqueried SD-WAN configs are **never** treated as `HEALTHY`.

@@ -79,7 +79,7 @@ titanhold-unifi/
 | Floor plans, RF layouts, placed AP/switch positions | InnerSpace API (`/proxy/innerspace/integration/v1/`) | `X-API-Key` | Local or Cloud Connector (`UniFi OS >= 5.0.3`) |
 | Mobile/cellular routing fleet | Mobility API (`api.ui.com/v1/mobility`) | `X-API-Key` | Cloud-scoped keys |
 | Unofficial fields missing from `integration/v1` | Legacy Controller API (`/proxy/network/api/s/{site}/`) | Session cookie + `X-CSRF-Token` | Unofficial; breaks across updates |
-| Adoption recovery, host thermals, diagnostics | SSH / UniFi OS CLI | SSH key / local creds | Destructive commands (`set-default`) wipe config |
+| Adoption recovery, host thermals, diagnostics | SSH / UniFi OS CLI | `ecdsa-sha2-nistp521` / `P-384` SSH key + OpenSSH 9.9+ PQC KEX (`mlkem768x25519-sha256`) | Destructive commands (`set-default`) wipe config; host-scope legacy device fallbacks (see [knowledge/legacy-and-ssh.md](./knowledge/legacy-and-ssh.md)) |
 | API keys, MFA/SSO, Site Magic UI, Viewer accounts | `unifi.ui.com` Web UI | Interactive UI + MFA | No per-key read-only toggle; use Viewer role |
 
 ## Quickstart
