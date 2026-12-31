@@ -26,3 +26,16 @@
 ```powershell
 uv run --offline python -m unittest discover -s tests -v
 ```
+
+## Multi-Language & CI Quality Standards
+
+- **Python Offline Tooling (`src/`, `scripts/`, `tests/`):**
+  - Keep `pyproject.toml` + `uv.lock` synchronized and run `uv run --offline python` (`compileall`, `unittest`, and Windows `cp1252` MCP stdio checks), while adopting `ruff` (`ruff check` + `ruff format --check`) and `mypy`.
+- **POSIX Shell (`scripts/snippets/*.sh`, `containers/unifi-network/init-mongo.sh`):**
+  - Check POSIX syntax with `sh -n` and `shellcheck -s sh`, and enforce deterministic formatting and LF endings with `shfmt -d`.
+- **PowerShell 5.1 & 7.4 (`scripts/snippets/powershell.ps1`):**
+  - Lint against [`PSScriptAnalyzerSettings.psd1`](./PSScriptAnalyzerSettings.psd1) (`5.1` and `7.4`) with `Invoke-ScriptAnalyzer -EnableExit` under both Windows PowerShell 5.1 and PowerShell 7.4 (`pwsh`), alongside parser and runtime security checks.
+- **Docker Compose & Containers (`containers/`):**
+  - Pin all container images to immutable `@sha256:` digests, enforce `no-new-privileges:true`, internal DB networks, and `127.0.0.1` loopback bindings, verify live TLS behavior via `container-smoke.yml`, and scan Compose/images with `trivy`.
+- **GitHub Actions Security (`zizmor`):**
+  - Pin workflow actions to full 40-char commit SHAs with `permissions: contents: read` and `persist-credentials: false`, retain CodeQL, and audit `.github/workflows/*.yml` with `zizmor`.
