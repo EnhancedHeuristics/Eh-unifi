@@ -514,7 +514,7 @@ class UniFiClient:
     def _auth_headers(self, *, has_body: bool) -> dict[str, str]:
         headers = {
             "Accept": "application/json",
-            "User-Agent": "titanhold-unifi/0.1.0",
+            "User-Agent": "eh-unifi/0.1.0",
         }
         if has_body:
             headers["Content-Type"] = "application/json"

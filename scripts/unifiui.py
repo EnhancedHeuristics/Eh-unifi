@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified human CLI entrypoint for titanhold-unifi (all subcommands)."""
+"""Unified human CLI entrypoint for Eh-unifi (all subcommands)."""
 
 from __future__ import annotations
 

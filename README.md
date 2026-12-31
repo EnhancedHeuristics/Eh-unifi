@@ -1,18 +1,18 @@
-# titanhold-unifi
+# Eh-unifi
 
 > [!WARNING]
-> **Status: Alpha — Active Development, Not Ready for Public Use.** `titanhold-unifi` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `Eh-unifi` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
 
 A dual-use standalone repository **and** Antigravity plugin containing skills, reusable Python (`uv`) scripts, cross-platform shell snippets, and curated knowledge for everything related to **`unifi.ui.com`** and the UniFi API/console ecosystem.
 
-Part of the TitanHold.ca infrastructure toolkit family.
+Part of the EnhancedHeuristics.ca (Eh) infrastructure toolkit family.
 
 > **API Verification Note:** Official endpoint summaries were checked against Ubiquiti documentation (`developer.ui.com`) on `2026-12-21`. Early Access (`/ea`) and firmware-specific local routes are flagged inline and may change.
 
 ## What's Inside
 
 ```text
-titanhold-unifi/
+Eh-unifi/
 ├── plugin.json                # Antigravity plugin manifest (installable as a bundle)
 ├── assets/logo.svg            # Square plugin icon (transparent background)
 ├── .github/workflows/ci.yml   # Ubuntu + Windows PowerShell 5.1 CI (SHA-256 compatible)
@@ -143,7 +143,7 @@ uv run --offline python -m unittest discover -s tests -v
 
 - **Humans**: Read [docs/README.md](./docs/README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 - **As a workspace:** Open this folder directly — `.agents/skills.json` automatically registers `skills/`, and `AGENTS.md` loads workspace guardrails.
-- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/titanhold-unifi/` (or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
+- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/eh-unifi/` (or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
 
 ## Roadmap Ideas
 
