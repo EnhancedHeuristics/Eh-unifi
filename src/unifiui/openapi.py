@@ -343,7 +343,7 @@ def fetch_openapi_spec(
     req = urllib.request.Request(
         safe_url,
         method="GET",
-        headers={"Accept": "application/json", "User-Agent": "titanhold-unifi/0.1.0"},
+        headers={"Accept": "application/json", "User-Agent": "eh-unifi/0.1.0"},
     )
     try:
         ctx = ssl.create_default_context(cafile=ca_bundle) if ca_bundle else ssl.create_default_context()

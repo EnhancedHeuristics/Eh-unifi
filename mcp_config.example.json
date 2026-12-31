@@ -6,7 +6,7 @@
         "run",
         "--offline",
         "--directory",
-        "/absolute/path/to/titanhold-unifi",
+        "/absolute/path/to/Eh-unifi",
         "python",
         "scripts/unifi_mcp_server.py"
       ],
