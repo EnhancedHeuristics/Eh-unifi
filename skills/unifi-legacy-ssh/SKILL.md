@@ -19,6 +19,7 @@ Fallback toolkit when official `integration/v1` APIs lack an endpoint or when tr
    - Persist session cookie (`TOKEN` / `UOS_TOKEN`) and send `X-CSRF-Token` on all mutating calls.
    - Route site endpoints under `https://<console>/proxy/network/api/s/{site}/...` (direct port `8443` is deprecated on UniFi OS).
 3. Use **SSH / CLI** for diagnostics and adoption recovery:
+   - Operator keys & KEX: generate `ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384` keys (`ssh-keygen -t ecdsa -b 521`) and prioritize OpenSSH 9.9+ `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384` (dropping standalone `curve25519-sha256` and `ecdh-sha2-nistp256` where supported). Keep any legacy UniFi device `HostKeyAlgorithms` / `KexAlgorithms` fallback strictly host-scoped on the management VLAN.
    - Console read-only vitals: `ubnt-device-info summary`, `ubnt-systool cputemp`, `ubnt-systool cpuload`, `ubnt-systool portstatus`.
    - AP/switch read-only diagnostics: `info`, `mca-dump`, `mca-cli`.
    - Adoption recovery (confirm target URL first): `set-inform http://<controller-ip>:8080/inform`.
@@ -27,6 +28,7 @@ Fallback toolkit when official `integration/v1` APIs lack an endpoint or when tr
 
 - Never run `set-default` or `syswrapper.sh restore-default` without explicit confirmation of the target device MAC/hostname and backup/re-adoption plan.
 - Treat legacy endpoints as unofficial and fragile across UniFi OS / Network upgrades.
+- Never relax global SSH `KexAlgorithms` or `HostKeyAlgorithms` (`Host *`) for legacy hardware; scope fallback options to the specific target host only after verifying its MAC/IP out-of-band.
 - Never paste `mca-dump` output or session cookies/CSRF tokens verbatim without scrubbing secrets, keys, and PSKs.
 
 ## References
