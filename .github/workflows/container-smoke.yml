@@ -98,11 +98,13 @@ jobs:
           EOF
       - name: Inspect container status (and logs on failure)
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           ENV_FILE="$RUNNER_TEMP/unifi-network.env"
           if [ -f "${ENV_FILE}" ]; then
             docker compose --env-file "${ENV_FILE}" -f containers/unifi-network/docker-compose.yml ps || true
-            if [ "${{ job.status }}" = "failure" ]; then
+            if [ "${JOB_STATUS}" = "failure" ]; then
               docker compose --env-file "${ENV_FILE}" -f containers/unifi-network/docker-compose.yml logs --tail 80 || true
             fi
           fi
