@@ -24,8 +24,6 @@ services:
       - MONGO_PASS=${MONGO_PASS:?Set MONGO_PASS in .env}
       - MONGO_DBNAME=${MONGO_DBNAME:-unifi}
       - MONGO_AUTHSOURCE=admin
-    security_opt:
-      - no-new-privileges:true
     networks:
       - unifi-db-internal
     volumes:
