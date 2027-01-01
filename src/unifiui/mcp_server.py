@@ -44,7 +44,7 @@ from .client import (
 from .config import UniFiConfig, load_config
 from .openapi import _resolve_local_ref, extract_endpoints, load_openapi_spec, search_openapi_spec
 
-SERVER_NAME = "unifi-ui-mcp"
+SERVER_NAME = "eh-unifi"
 SERVER_VERSION = "0.1.0"
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_PROTOCOL_VERSION = "2025-03-26"

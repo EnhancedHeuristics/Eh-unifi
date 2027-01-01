@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "unifi-ui-mcp": {
+    "eh-unifi": {
       "command": "uv",
       "args": [
         "run",

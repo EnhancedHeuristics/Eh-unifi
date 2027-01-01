@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-light.svg">
+    <img alt="Enhanced Heuristics" src="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg" width="380">
+  </picture>
+</div>
+
 # Eh-unifi
 
 > [!WARNING]
@@ -133,8 +141,11 @@ uv run --offline python scripts/unifi_sdwan.py --format table
 uv run --offline python scripts/unifi_audit.py --include-isp --include-sdwan --html-out exports/audit.html
 uv run --offline python scripts/unifiui.py --help
 
-# Run offline tests & plugin validation
-uv run --offline python -m unittest discover -s tests -v
+# Run offline tests, repo validator, mock TLS/WSS lab & container smoke check
+uv run --offline python tools/validate_repo.py
+uv run --offline python -W error::ResourceWarning -O -m unittest discover -s tests -v
+uv run --offline python scripts/unifi_mock_server.py --help
+uv run --offline python scripts/unifi_container_verify.py --help
 ```
 
 > All scripts are **read-only by default**. Mutating HTTP methods (`POST`/`PUT`/`PATCH`/`DELETE`) are blocked unless `--allow-writes` is explicitly supplied (read-only query POST routes like `/v1/isp-metrics/{type}/query` are allowlisted).
@@ -143,7 +154,15 @@ uv run --offline python -m unittest discover -s tests -v
 
 - **Humans**: Read [docs/README.md](./docs/README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 - **As a workspace:** Open this folder directly — `.agents/skills.json` automatically registers `skills/`, and `AGENTS.md` loads workspace guardrails.
-- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/eh-unifi/` (or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
+- **As a standalone plugin:** Copy or symlink the repo root into `~/.gemini/config/plugins/eh-unifi/` (Windows: `%USERPROFILE%\.gemini\config\plugins\eh-unifi\`, or publish/install via your plugin workflow). `plugin.json`, `rules/AGENTS.md`, and `skills/` are already laid out in native plugin format.
+
+## Security
+
+Report vulnerabilities privately via [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/Eh-unifi/security/advisories/new) or email `security@enhancedheuristics.ca` (see [`SECURITY.md`](SECURITY.md)).
+
+## License
+
+MIT License — Copyright (c) 2026-2027 Andrew D. Paolucci / EnhancedHeuristics.ca. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Roadmap Ideas
 

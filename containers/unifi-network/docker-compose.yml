@@ -2,6 +2,10 @@ services:
   unifi-db:
     image: docker.io/library/mongo:8.0.40@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
     container_name: unifi-db
+    pids_limit: 256
+    mem_limit: 1024m
+    security_opt:
+      - no-new-privileges:true
     entrypoint:
       - /bin/sh
       - -c
@@ -38,6 +42,8 @@ services:
   unifi-network-application:
     image: ghcr.io/linuxserver/unifi-network-application:10.6.109-ls159@sha256:6894641535ce0f052802fa9090789601148f1854fc9a147d88fd7018960f1fc2
     container_name: unifi-network-application
+    pids_limit: 512
+    mem_limit: 1536m
     security_opt:
       - no-new-privileges:true
     networks:

@@ -404,6 +404,7 @@ def _build_urllib_transport(
             ssl_ctx = ssl.create_default_context()
     except (OSError, ssl.SSLError, ValueError) as exc:
         raise UniFiError(f"Failed to load TLS configuration: {exc}") from exc
+    ssl_ctx.minimum_version = ssl.TLSVersion.TLSv1_2
 
     handlers: list[urllib.request.BaseHandler] = []
     if not use_env_proxies:

@@ -66,7 +66,7 @@ class TestMCPServer(unittest.TestCase):
         init = srv.handle_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}})
         assert init is not None
         self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
-        self.assertEqual(init["result"]["serverInfo"]["name"], "unifi-ui-mcp")
+        self.assertEqual(init["result"]["serverInfo"]["name"], "eh-unifi")
 
         # Notifications produce no response
         self.assertIsNone(srv.handle_message({"jsonrpc": "2.0", "method": "notifications/initialized"}))

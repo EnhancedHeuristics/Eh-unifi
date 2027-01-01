@@ -29,6 +29,11 @@ _SECRET_PATTERNS = (
     re.compile(r"\bgithub_pat_[A-Za-z0-9_]{30,}\b"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
 )
+_PROTECTED_TITLE_RE = re.compile(
+    r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)",
+    re.IGNORECASE | re.DOTALL,
+)
+_TITANHOLD_RE = re.compile(r"titanhold", re.IGNORECASE)
 
 
 class TestRepoStructure(unittest.TestCase):
@@ -294,6 +299,8 @@ class TestRepoStructure(unittest.TestCase):
         self.assertNotIn("/v1/isp-metrics/$MetricType?duration=", ps_text)
 
     def test_no_committed_secrets(self) -> None:
+        sec_md = ROOT / "SECURITY.md"
+        self.assertTrue(sec_md.is_file() and sec_md.stat().st_size > 0, msg="Missing or empty SECURITY.md")
         for path in ROOT.rglob("*"):
             if not path.is_file():
                 continue
@@ -301,9 +308,20 @@ class TestRepoStructure(unittest.TestCase):
                 continue
             if path.suffix in {".png", ".jpg", ".webp", ".pdf"}:
                 continue
+            rel = path.relative_to(ROOT).as_posix()
             text = path.read_text(encoding="utf-8", errors="ignore")
             for pat in _SECRET_PATTERNS:
-                self.assertIsNone(pat.search(text), msg=f"Potential secret pattern in {path}")
+                self.assertIsNone(pat.search(text), msg=f"Potential secret pattern in {rel}")
+            if rel != "tests/test_repo_structure.py":
+                self.assertIsNone(
+                    _PROTECTED_TITLE_RE.search(text),
+                    msg=f"Protected title restriction violated in {rel}",
+                )
+                if rel != "docs/MULTI_FRONTIER_AUDIT_2027-01-01.md":
+                    self.assertIsNone(
+                        _TITANHOLD_RE.search(text),
+                        msg=f"Cross-org TitanHold reference forbidden in {rel}",
+                    )
 
 
 if __name__ == "__main__":

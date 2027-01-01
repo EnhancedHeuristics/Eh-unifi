@@ -24,3 +24,13 @@ updates:
       codeql-action:
         patterns:
           - "github/codeql-action*"
+
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/containers/unifi-network"
+      - "/containers/unifi-os-server"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5

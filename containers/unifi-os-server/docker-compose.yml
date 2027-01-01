@@ -4,6 +4,7 @@ services:
     container_name: unifi-os-server
     cgroup: host
     pids_limit: 65536
+    mem_limit: 4096m
     cap_add:
       - NET_RAW
       - NET_ADMIN
